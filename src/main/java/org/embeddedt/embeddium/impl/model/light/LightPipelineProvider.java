@@ -1,0 +1,45 @@
+package org.embeddedt.embeddium.impl.model.light;
+
+import org.embeddedt.embeddium.impl.model.light.data.LightDataAccess;
+import org.embeddedt.embeddium.impl.model.light.flat.FlatLightPipeline;
+import org.embeddedt.embeddium.impl.model.light.smooth.SmoothLightPipeline;
+
+import java.util.EnumMap;
+
+/**
+ * Contains the quad lighters that are used to compute lightmap & brightness data for each quad.
+ */
+public class LightPipelineProvider {
+    private final EnumMap<LightMode, LightPipeline> lighters = new EnumMap<>(LightMode.class);
+    private final LightDataAccess lightData;
+
+    public LightPipelineProvider(LightDataAccess cache) {
+        this.lightData = cache;
+        this.lighters.put(LightMode.SMOOTH, new SmoothLightPipeline(cache));
+        this.lighters.put(LightMode.FLAT, new FlatLightPipeline(cache));
+    }
+
+    public LightPipeline getLighter(LightMode type) {
+        LightPipeline pipeline = this.lighters.get(type);
+
+        if (pipeline == null) {
+            throw new NullPointerException("No lighter exists for mode: " + type.name());
+        }
+
+        return pipeline;
+    }
+
+    public LightDataAccess getLightData() {
+        return this.lightData;
+    }
+
+    /**
+     * Reset the light pipelines. This should be called whenever the underlying world data has changed to invalidate
+     * any caches.
+     */
+    public void reset() {
+        for (LightPipeline pipeline : this.lighters.values()) {
+            pipeline.reset();
+        }
+    }
+}

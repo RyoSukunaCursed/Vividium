@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[68,)"
+license="LGPL-3.0-only"
+clientSideOnly=true
+
+[[mixins]]
+config="vividium.mixins.json"
+
+[[mods]]
+modId="vividium"
+version="${version}"
+displayName="Vividium"
+logoFile="icon.png"
+authors="ryosukuna"
+credits="FiniteReality (Embeddium), CaffeineMC (Sodium), FlashyReese (Reese's Sodium Options)"
+displayTest="IGNORE_ALL_VERSION"
+
+description='''
+Vividium is an unofficial Forge port of Embeddium for Minecraft 26.4.1, based on the open-source Sodium/Embeddium codebase.
+Not officially supported by FiniteReality or CaffeineMC.
+'''
+
+[[dependencies.vividium]]
+    modId="forge"
+    mandatory=true
+    versionRange="[68,)"
+    ordering="NONE"
+    side="CLIENT"
+
+[[dependencies.vividium]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[26.4.1,27.1,)"
+    ordering="NONE"
+    side="CLIENT"
